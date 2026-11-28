@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.name }} — Orange{% endblock %}
+{% block content %}
+<section class="detail-page">
+    <a class="back-link" href="{% url 'shop:home' %}">← До каталогу</a>
+    <div class="detail-layout">
+        <div class="detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <span class="placeholder-product">O</span>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <p class="eyebrow">{{ product.category }}</p>
+            <h1>{{ product.name }}</h1>
+            <p class="detail-description">{{ product.description|default:"Якісний товар з офіційною гарантією та швидкою доставкою." }}</p>
+            <div class="detail-price">
+                <strong>{{ product.price }} ₴</strong>
+                {% if product.old_price %}<del>{{ product.old_price }} ₴</del>{% endif %}
+            </div>
+            <div class="stock">● Є в наявності</div>
+            <button class="buy-button detail-buy" type="button" data-item="{{ item_key }}" data-product="{{ product.name }}">Купити</button>
+            <button class="detail-favorite favorite-large {% if is_favorite %}active{% endif %}" type="button"
+                    data-item="{{ item_key }}" aria-label="Додати в обране">
+                {% if is_favorite %}♥ В обраному{% else %}♡ В обране{% endif %}
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

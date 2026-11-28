@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Orange — інтернет-магазин{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'shop/css/store.css' %}">
+</head>
+<body>
+    {% csrf_token %}
+    <header class="header">
+        <div class="topbar">
+            <a class="brand" href="{% url 'shop:home' %}" aria-label="Orange головна">
+                <span class="brand-mark">O</span>
+                <span>ORANGE</span>
+            </a>
+            <form class="search" action="{% url 'shop:home' %}" method="get">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+                <input type="search" name="q" value="{{ query }}" placeholder="Я шукаю..." aria-label="Пошук товарів">
+                <button type="submit">Знайти</button>
+            </form>
+            <nav class="header-actions" aria-label="Дії користувача">
+                <button type="button" class="icon-action" aria-label="Порівняння">
+                    <svg viewBox="0 0 24 24"><path d="M6 20V10m6 10V4m6 16v-7"/></svg>
+                </button>
+                <a class="icon-action" href="{% url 'shop:favorites' %}" aria-label="Обране">
+                    <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 000-7.8z"/></svg>
+                    {% if favorite_count %}<span class="favorite-count">{{ favorite_count }}</span>{% endif %}
+                </a>
+                <a class="cart-action" href="{% url 'shop:cart' %}" aria-label="Кошик">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4L21 7H6m4 13h.01M18 20h.01"/></svg>
+                    <span class="cart-count">{{ cart_count|default:0 }}</span>
+                </a>
+                <button type="button" class="profile-action">
+                    <span class="profile-dot"></span>
+                    Увійти
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="{% url 'shop:home' %}">
+            <span class="brand-mark">O</span><span>ORANGE</span>
+        </a>
+        <p>Технології для кожного дня</p>
+        <span>© 2026 Orange</span>
+    </footer>
+    <script src="{% static 'shop/js/store.js' %}"></script>
+</body>
+</html>

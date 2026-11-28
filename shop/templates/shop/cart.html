@@ -1,0 +1,50 @@
+{% extends "shop/base.html" %}
+{% block title %}Кошик — Orange{% endblock %}
+{% block content %}
+<section class="store-page">
+    <div class="store-heading">
+        <div><p class="eyebrow">ВАШ ЗАМОВЛЕННЯ</p><h1>Кошик</h1></div>
+        <span>{{ cart_count }} товарів</span>
+    </div>
+
+    {% if items %}
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in items %}
+            <article class="cart-item">
+                <div class="cart-thumb">
+                    {% if item.image %}<img src="{{ item.image }}" alt="{{ item.name }}">{% else %}<span>O</span>{% endif %}
+                </div>
+                <div class="cart-item-info">
+                    <p>{{ item.category }}</p>
+                    <h2>{{ item.name }}</h2>
+                    <strong>{{ item.price|floatformat:"0" }} ₴</strong>
+                </div>
+                <form class="quantity-form" action="{% url 'shop:cart_update' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="item" value="{{ item.key }}">
+                    <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}">+</button>
+                </form>
+                <strong class="cart-subtotal">{{ item.subtotal|floatformat:"0" }} ₴</strong>
+            </article>
+            {% endfor %}
+        </div>
+        <aside class="cart-summary">
+            <h2>Разом</h2>
+            <div><span>Сума замовлення</span><strong>{{ total|floatformat:"0" }} ₴</strong></div>
+            <button type="button">Оформити замовлення</button>
+            <p>Доставка і оплата розраховуються при оформленні</p>
+        </aside>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span>♡</span>
+        <h2>Кошик порожній</h2>
+        <p>Додайте товари з каталогу, щоб продовжити покупки.</p>
+        <a href="{% url 'shop:home' %}">До каталогу</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

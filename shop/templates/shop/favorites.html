@@ -1,0 +1,33 @@
+{% extends "shop/base.html" %}
+{% block title %}Обране — Orange{% endblock %}
+{% block content %}
+<section class="store-page">
+    <div class="store-heading">
+        <div><p class="eyebrow">ВАШ ВИБІР</p><h1>Обране</h1></div>
+        <span>{{ favorite_count }} товарів</span>
+    </div>
+    {% if items %}
+    <div class="product-grid favorites-grid">
+        {% for item in items %}
+        <article class="product-card">
+            <div class="product-image">
+                {% if item.image %}<img src="{{ item.image }}" alt="{{ item.name }}">{% else %}<span class="placeholder-product">O</span>{% endif %}
+            </div>
+            <button class="favorite active" type="button" data-item="{{ item.key }}" aria-label="Видалити з обраного">♥</button>
+            <p class="product-category">{{ item.category }}</p>
+            <h3>{{ item.name }}</h3>
+            <div class="price-row"><strong>{{ item.price|floatformat:"0" }} <span>₴</span></strong></div>
+            <button class="buy-button" type="button" data-item="{{ item.key }}">Купити</button>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span>♡</span>
+        <h2>У обраному нічого немає</h2>
+        <p>Натисніть сердечко на товарі, щоб зберегти його тут.</p>
+        <a href="{% url 'shop:home' %}">До каталогу</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
