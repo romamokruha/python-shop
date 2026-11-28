@@ -1,0 +1,113 @@
+{% extends "shop/base.html" %}
+{% block title %}Кабінет продавця — Orange{% endblock %}
+{% block content %}
+<section class="seller-page">
+    <aside class="seller-sidebar">
+        <div class="seller-sidebar-brand">
+            <span class="brand-mark">O</span>
+            <div><strong>ORANGE</strong><span>Панель продавця</span></div>
+        </div>
+        <nav class="seller-nav" aria-label="Меню продавця">
+            <a class="active" href="{% url 'shop:seller_dashboard' %}">
+                <span>▦</span> Огляд
+            </a>
+            <a href="#seller-products"><span>⌑</span> Мої товари</a>
+            <a href="#seller-form"><span>＋</span> Додати товар</a>
+        </nav>
+        <a class="seller-store-link" href="{% url 'shop:home' %}">← Перейти до магазину</a>
+    </aside>
+
+    <div class="seller-main">
+        <header class="seller-header">
+            <div>
+                <p class="seller-kicker">КАБІНЕТ ПРОДАВЦЯ</p>
+                <h1>Вітаємо, {{ request.user.username }}!</h1>
+            </div>
+            <span class="seller-status"><i></i> Магазин активний</span>
+        </header>
+
+        {% if messages %}
+        <div class="seller-messages">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="seller-stats">
+            <article>
+                <span class="stat-icon stat-orange">⌑</span>
+                <div><p>Усі товари</p><strong>{{ seller_product_count }}</strong></div>
+            </article>
+            <article>
+                <span class="stat-icon stat-blue">★</span>
+                <div><p>Рекомендовані</p><strong>{{ seller_featured_count }}</strong></div>
+            </article>
+            <article>
+                <span class="stat-icon stat-red">!</span>
+                <div><p>Закінчується</p><strong>{{ seller_low_stock_count }}</strong></div>
+            </article>
+        </div>
+
+        <div class="seller-layout">
+            <form id="seller-form" class="seller-form" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="seller-form-heading">
+                    <div>
+                        <span class="seller-form-icon">{% if edit_product %}✎{% else %}+{% endif %}</span>
+                        <div>
+                            <h2>{% if edit_product %}Редагування товару{% else %}Новий товар{% endif %}</h2>
+                            <p>{% if edit_product %}Оновіть інформацію про товар{% else %}Заповніть дані для каталогу{% endif %}</p>
+                        </div>
+                    </div>
+                    {% if edit_product %}<a href="{% url 'shop:seller_dashboard' %}">Скасувати</a>{% endif %}
+                </div>
+                {% if edit_product %}<input type="hidden" name="product_id" value="{{ edit_product.pk }}">{% endif %}
+                {{ form.as_p }}
+                <button type="submit">
+                    {% if edit_product %}Зберегти зміни{% else %}Опублікувати товар{% endif %}
+                </button>
+            </form>
+
+            <section id="seller-products" class="seller-products">
+                <div class="seller-products-heading">
+                    <div><h2>Мої товари</h2><p>Керування каталогом</p></div>
+                    <span>{{ seller_product_count }} {{ seller_product_count|pluralize:"товар,товари,товарів" }}</span>
+                </div>
+                <div class="seller-list">
+                    {% for product in products %}
+                    <article class="seller-row">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}<span class="seller-placeholder">O</span>{% endif %}
+                        <div class="seller-row-info">
+                            <h3>{{ product.name }}</h3>
+                            <p>
+                                {% if product.categories.exists %}
+                                    {% for category in product.categories.all %}{{ category.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                                {% else %}{{ product.category }}{% endif %}
+                            </p>
+                        </div>
+                        <div class="seller-row-price">
+                            <strong>{{ product.price }} ₴</strong>
+                            <span>Залишок: {{ product.stock }}</span>
+                        </div>
+                        <div class="seller-actions">
+                            <a href="?edit={{ product.pk }}" title="Редагувати" aria-label="Редагувати">✎</a>
+                            <form action="{% url 'shop:seller_delete_product' product.pk %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" title="Видалити" aria-label="Видалити" onclick="return confirm('Видалити товар?')">×</button>
+                            </form>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="seller-empty">
+                        <span>＋</span>
+                        <h2>Товарів ще немає</h2>
+                        <p>Додайте перший товар за допомогою форми ліворуч.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

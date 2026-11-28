@@ -81,3 +81,19 @@ document.querySelectorAll(".buy-button").forEach((button) => {
         }
     });
 });
+
+document.querySelectorAll(".profile-menu").forEach((menu) => {
+    const button = menu.querySelector(".profile-action");
+    button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        menu.classList.toggle("open");
+        button.setAttribute("aria-expanded", menu.classList.contains("open"));
+    });
+});
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".profile-menu.open").forEach((menu) => {
+        menu.classList.remove("open");
+        menu.querySelector(".profile-action").setAttribute("aria-expanded", "false");
+    });
+});

@@ -35,10 +35,28 @@
                     <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4L21 7H6m4 13h.01M18 20h.01"/></svg>
                     <span class="cart-count">{{ cart_count|default:0 }}</span>
                 </a>
-                <button type="button" class="profile-action">
+                {% if request.user.is_authenticated %}
+                <div class="profile-menu">
+                    <button type="button" class="profile-action" aria-expanded="false">
+                        <span class="profile-dot"></span>
+                        {{ request.user.username }}
+                    </button>
+                    <div class="profile-dropdown">
+                        {% if request.user.profile.role == "seller" or request.user.is_superuser %}
+                        <a href="{% url 'shop:seller_dashboard' %}">Кабінет продавця</a>
+                        {% endif %}
+                        <form action="{% url 'shop:logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Вийти</button>
+                        </form>
+                    </div>
+                </div>
+                {% else %}
+                <a class="profile-action" href="{% url 'shop:login' %}">
                     <span class="profile-dot"></span>
                     Увійти
-                </button>
+                </a>
+                {% endif %}
             </nav>
         </div>
     </header>

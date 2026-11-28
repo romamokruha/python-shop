@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% block title %}Реєстрація — Orange{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <p class="eyebrow">ORANGE ACCOUNT</p>
+        <h1>Реєстрація</h1>
+        <p>Оберіть роль для нового акаунта.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <label for="role">Роль</label>
+            <select id="role" name="role">
+                {% for value, label in roles %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button class="primary-button" type="submit">Створити акаунт</button>
+        </form>
+        <div class="auth-switch">Вже є акаунт? <a href="{% url 'shop:login' %}">Увійти</a></div>
+    </div>
+</section>
+{% endblock %}

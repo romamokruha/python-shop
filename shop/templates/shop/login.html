@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+{% block title %}Вхід — Orange{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <p class="eyebrow">ORANGE ACCOUNT</p>
+        <h1>Вхід</h1>
+        <p>Увійдіть як покупець або продавець.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <button class="primary-button" type="submit">Увійти</button>
+        </form>
+        <div class="auth-switch">Немає акаунта? <a href="{% url 'shop:register' %}">Зареєструватися</a></div>
+    </div>
+</section>
+{% endblock %}
