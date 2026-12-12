@@ -137,9 +137,12 @@ a { color: inherit; text-decoration: none; }
     .detail-page { padding: 24px 12px 60px; }.detail-image { height: 330px; }.detail-info h1 { font-size: 30px; }.footer { margin: 0 12px; }.footer p { display: none; }
 }
 
-body:has(.seller-page) { background: #f5f6fa; }
-.seller-page { max-width: none; min-height: calc(100vh - 84px); margin: 0; padding: 0; display: grid; grid-template-columns: 238px minmax(0, 1fr); background: #f5f6fa; }
-.seller-sidebar { min-height: calc(100vh - 84px); padding: 28px 18px 24px; background: #17191d; color: white; display: flex; flex-direction: column; }
+body.seller-body { background: #f4f5f8; }
+body.seller-body .header,
+body.seller-body .footer { display: none; }
+body.seller-body main { min-height: 100vh; }
+.seller-page { max-width: none; min-height: 100vh; margin: 0; padding: 0; display: grid; grid-template-columns: 238px minmax(0, 1fr); background: #f4f5f8; }
+.seller-sidebar { position: sticky; top: 0; height: 100vh; min-height: 620px; padding: 28px 18px 24px; background: #17191d; color: white; display: flex; flex-direction: column; }
 .seller-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 28px; }.seller-sidebar-brand .brand-mark { flex: 0 0 38px; }.seller-sidebar-brand div { display: flex; flex-direction: column; }.seller-sidebar-brand strong { letter-spacing: 1px; }.seller-sidebar-brand span span, .seller-sidebar-brand div span { color: #9a9da4; font-size: 11px; margin-top: 3px; }
 .seller-nav { display: flex; flex-direction: column; gap: 6px; }.seller-nav a { height: 46px; display: flex; align-items: center; gap: 12px; border-radius: 9px; padding: 0 13px; color: #bfc2c8; font-size: 13px; font-weight: 700; }.seller-nav a span { width: 20px; text-align: center; font-size: 18px; }.seller-nav a.active, .seller-nav a:hover { background: var(--orange); color: white; }
 .seller-store-link { margin-top: auto; height: 44px; display: flex; align-items: center; padding: 0 13px; color: #aaaeb5; border: 1px solid #34373d; border-radius: 8px; font-size: 12px; }

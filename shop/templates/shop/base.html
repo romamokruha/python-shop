@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'shop/css/store.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/store.css' %}?v=20261128">
 </head>
-<body>
+<body{% block body_class_attr %}{% endblock %}>
     {% csrf_token %}
     <header class="header">
         <div class="topbar">
